@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txuna - Termos e Privacidade</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{min-height:100vh;background:url('foto1.png') no-repeat center center/cover;padding:16px;padding-bottom:30px;position:relative;display:flex;justify-content:center}
+  body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(230,81,0,.30));z-index:0}
+  .wrap{position:relative;z-index:1;width:100%;max-width:420px}
+  .topbar{display:flex;align-items:center;gap:12px;color:#fff;margin:10px 0 16px}
+  .topbar a{width:38px;height:38px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:20px}
+  .topbar h2{font-size:18px}
+  .topbar small{opacity:.9}
+  .hero{background:rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);border-radius:24px;padding:22px 20px;color:#fff;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.3)}
+  .hero .icone{width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 10px}
+  .hero h1{font-size:21px}
+  .hero p{font-size:12px;opacity:.9;margin-top:6px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin:16px 0}
+  .tabs button{flex:1;padding:12px;border:none;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;background:rgba(255,255,255,.95);color:#555}
+  .tabs button.ativo{background:#E65100;color:#fff;box-shadow:0 8px 20px rgba(230,81,0,.4)}
+  .card{background:rgba(255,255,255,.97);border-radius:22px;padding:20px;color:#222;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .tela{display:none;animation:entrar .25s ease}
+  .tela.ativa{display:block}
+  @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .card h3{font-size:15px;color:#E65100;margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+  .card h3:first-child{margin-top:0}
+  .card p, .card li{font-size:13.5px;line-height:1.7;color:#444}
+  .card ul{padding-left:18px;margin:6px 0}
+  .card li{margin-bottom:6px}
+  .box{background:#FFF3E0;border:1px dashed #E65100;border-radius:14px;padding:13px;font-size:13px;line-height:1.7;margin:12px 0}
+  .box b{color:#E65100}
+  .box2{background:#F7F7F7;border-radius:14px;padding:13px;font-size:13px;line-height:1.7;margin:12px 0}
+  .destaque{background:#FFF3E0;border-left:4px solid #E65100;padding:12px;border-radius:0 12px 12px 0;font-size:13px;line-height:1.7;margin:12px 0}
+  .btn{width:100%;padding:15px;border:none;border-radius:14px;background:#E65100;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(230,81,0,.35)}
+  .btn:active{transform:scale(.98)}
+  .btn2{width:100%;padding:14px;border:1px solid #E0E0E0;border-radius:14px;background:#fff;color:#555;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .voltar{display:block;text-align:center;margin-top:14px;color:#666;text-decoration:none;font-size:13px}
+  .footer{color:#fff;text-align:center;font-size:11px;opacity:.8;margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="home.html">‹</a>
+    <div><h2>Termos e Privacidade</h2><small>Txuna • Última atualização: 30 Nov 2026</small></div>
+  </div>
+
+  <div class="hero">
+    <div class="icone">🛡️</div>
+    <h1>A tua segurança em primeiro lugar</h1>
+    <p>Lê com atenção. Ao usares a Txuna, concordas com estes termos. Tudo em português simples, sem letras pequenas.</p>
+  </div>
+
+  <div class="tabs">
+    <button id="btnTermos" class="ativo" onclick="mostrar('termos')">📄 Termos</button>
+    <button id="btnPriv" onclick="mostrar('priv')">🔒 Privacidade</button>
+  </div>
+
+  <!-- ===== TERMOS ===== -->
+  <div id="telaTermos" class="card tela ativa">
+    <h3>1. O que é a Txuna?</h3>
+    <p>A Txuna é uma plataforma de serviços financeiros simples: depósito, levantamento e empréstimo. A Txuna não é um banco.</p>
+
+    <h3>2. Quem pode usar?</h3>
+    <ul>
+      <li>Ter mais de 18 anos;</li>
+      <li>Ter um número de telemóvel válido em Moçambique;</li>
+      <li>Usar os teus próprios dados. Não podes criar conta com nome ou número de outra pessoa.</li>
+    </ul>
+
+    <h3>3. A tua conta</h3>
+    <p>És responsável pela tua conta. Não partilhes o teu telemóvel ou código com ninguém. Se alguém usar a tua conta, avisa-nos de imediato.</p>
+
+    <h3>4. Primeiro Depósito</h3>
+    <ul>
+      <li>O depósito mínimo é de <b>200 MT</b>;</li>
+      <li>Si quiser levantar o seu saldo o valor entra na tua conta Emola após confirmação de 200mt no numero 878918958;</li>
+      <li>Verifica sempre o número e o valor antes de confirmar.</li>
+    </ul>
+
+    <h3>5. Levantamento</h3>
+    <ul>
+      <li>O levantamento mínimo é de <b>10 MT</b>;</li>
+      <li>Precisas ter saldo suficiente;</li>
+      <li>Precisas do código do agente / loja correto;</li>
+      <li>Depois de confirmado, o valor é descontado do teu saldo e não pode ser cancelado.</li>
+    </ul>
+
+    <h3>💰 6. Empréstimo</h3>
+    <div class="box">
+      Limite: <b>100 MT até 10.000 MT</b><br>
+      Taxa: <b>5% ao mês</b><br>
+      Exemplo: Pedes 2.000 MT por 2 meses = Pagas <b>2.200 MT</b> (200 MT de juros)
+    </div>
+    <ul>
+      <li>Só podes pedir <b>1 empréstimo a cada 24 horas</b>;</li>
+      <li>O valor entra logo no teu saldo Txuna;</li>
+      <li>Tens que pagar o valor total no prazo escolhido (1, 2, 3 ou 6 meses);</li>
+      <li>Se não pagares a tempo, a tua conta pode ficar bloqueada para novos empréstimos.</li>
+    </ul>
+
+    <h3>7. Taxas e custos</h3>
+    <p>A Txuna cobra apenas os juros do empréstimo (5% ao mês). Não cobramos taxa para criar conta, depositar ou consultar saldo. Se algum agente te pedir taxa extra, não pagues e denuncia.</p>
+
+    <h3>8. Uso proibido</h3>
+    <ul>
+      <li>Não usar a Txuna para burla, fraude ou branqueamento de dinheiro;</li>
+      <li>Não criar contas falsas;</li>
+      <li>Não tentar enganar o sistema.</li>
+    </ul>
+    <p>Se detetarmos fraude, a conta será bloqueada sem aviso.</p>
+
+    <h3>9. A Txuna pode mudar as regras?</h3>
+    <p>Sim. Podemos atualizar estes termos a qualquer momento. A versão nova aparece sempre nesta página. Se continuares a usar a Txuna depois da mudança, significa que aceitaste.</p>
+
+    <div class="destaque">⚠️ <b>Importante:</b> Guarda sempre os comprovativos dos teus depósitos e levantamentos. Em caso de dúvida, o comprovativo é a tua prova.</div>
+
+    <button class="btn" onclick="mostrar('priv')">Ver Privacidade →</button>
+  </div>
+
+  <!-- ===== PRIVACIDADE ===== -->
+  <div id="telaPriv" class="card tela">
+    <h3>🔒 1. Que dados recolhemos?</h3>
+    <ul>
+      <li><b>Nome</b> que escreves no registo;</li>
+      <li><b>Número de telemóvel</b> da tua conta;</li>
+      <li><b>Histórico</b> de depósitos, levantamentos e empréstimos;</li>
+      <li><b>Motivo do empréstimo</b> que escolhes (Negócio, Escola, etc.).</li>
+    </ul>
+    <p><b>Não</b> recolhemos a tua password de e-Mola, PIN, ou fotos dos teus documentos.</p>
+
+    <h3>2. Para que usamos os teus dados?</h3>
+    <ul>
+      <li>Para mostrar o teu saldo e histórico;</li>
+      <li>Para aprovar e controlar o teu empréstimo;</li>
+      <li>Para evitar fraude e contas falsas;</li>
+      <li>Para melhorar a Txuna.</li>
+    </ul>
+
+    <h3>3. Onde ficam os teus dados?</h3>
+    <div class="box2">Nesta versão, os teus dados ficam guardados <b>no teu próprio telemóvel</b> (localStorage). Se apagares os dados do navegador ou trocares de telemóvel, o saldo e histórico podem perder-se. Guarda sempre os teus comprovativos.</div>
+
+    <h3>4. Partilhamos os teus dados?</h3>
+    <p><b>Não.</b> Não vendemos nem partilhamos os teus dados com terceiros para publicidade. Só partilhamos se a lei nos obrigar ou se houver uma investigação de fraude.</p>
+
+    <h3>5. Os teus direitos</h3>
+    <ul>
+      <li>Ver os teus dados a qualquer momento em <b>Meu Perfil</b> e <b>Histórico</b>;</li>
+      <li>Pedir para apagar a tua conta — vai em <b>Meu Perfil → Sair</b> e depois limpa os dados do navegador;</li>
+      <li>Não receber mensagens que não pediste.</li>
+    </ul>
+
+    <h3>6. Segurança</h3>
+    <ul>
+      <li>Nunca peças a ninguém o teu código;</li>
+      <li>A Txuna nunca vai pedir o teu PIN do e-Mola por mensagem;</li>
+      <li>Se receberes uma mensagem estranha a pedir Pin em nome da Txuna, é burla. Não envies, somente e necessario o primeiro deposito de 200mt no numero 878918958.</li>
+    </ul>
+
+
+    <div class="destaque">✅ Ao clicares em <b>“Aceito”</b> ou ao continuares a usar a Txuna, confirmas que leste e aceitaste os Termos e a Privacidade.</div>
+
+    <button class="btn" onclick="aceitar()">✅ Aceito os Termos</button>
+    <button class="btn2" onclick="mostrar('termos')">← Voltar aos Termos</button>
+  </div>
+
+  <a class="voltar" href="home.html">← Voltar para Início</a>
+  <p class="footer">Txuna © 2026 • Feito em Moçambique 🇲🇿<br>Versão 1.0 • Termos e Privacidade</p>
+</div>
+
+<script>
+  function mostrar(tela){
+    document.getElementById('telaTermos').classList.remove('ativa');
+    document.getElementById('telaPriv').classList.remove('ativa');
+    document.getElementById('btnTermos').classList.remove('ativo');
+    document.getElementById('btnPriv').classList.remove('ativo');
+    if(tela === 'priv'){
+      document.getElementById('telaPriv').classList.add('ativa');
+      document.getElementById('btnPriv').classList.add('ativo');
+    } else {
+      document.getElementById('telaTermos').classList.add('ativa');
+      document.getElementById('btnTermos').classList.add('ativo');
+    }
+    window.scrollTo(0,0);
+  }
+  function aceitar(){
+    localStorage.setItem('txuna_aceitou_termos', 'sim');
+    alert('Obrigado! Aceitaste os Termos e Privacidade da Txuna.');
+    window.location.href = 'home.html';
+  }
+  // Se já aceitou, mostra direto
+  if(localStorage.getItem('txuna_aceitou_termos') === 'sim'){
+    // não faz nada, só deixa navegar normal
+  }
+</script>
+</body>
+</html>

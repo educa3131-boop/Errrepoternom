@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txuna - Levantamento</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{min-height:100vh;background:url('foto1.png') no-repeat center center/cover;padding:16px;padding-bottom:30px;position:relative;display:flex;justify-content:center}
+  body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(230,81,0,.30));z-index:0}
+  .wrap{position:relative;z-index:1;width:100%;max-width:420px}
+  .topbar{display:flex;align-items:center;gap:12px;color:#fff;margin:10px 0 16px}
+  .topbar a{width:38px;height:38px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:20px}
+  .topbar h2{font-size:18px}
+  .card{background:rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);border-radius:24px;padding:24px 20px;color:#fff;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.3)}
+  .card small{opacity:.9}
+  .card h1{font-size:30px;margin:8px 0 2px}
+  .card p{font-size:12px;opacity:.9}
+  .form{background:rgba(255,255,255,.95);border-radius:22px;padding:20px;margin-top:16px;color:#222}
+  label{display:block;text-align:left;font-size:13px;font-weight:700;margin:12px 0 6px}
+  label:first-child{margin-top:0}
+  .input-box{display:flex;align-items:center;gap:8px;background:#f2f2f2;border-radius:14px;padding:4px 12px;border:2px solid transparent}
+  .input-box:focus-within{border-color:#E65100;background:#fff}
+  .input-box input{flex:1;border:none;outline:none;background:transparent;padding:13px 4px;font-size:16px;color:#222}
+  .input-box span{font-weight:800;color:#E65100;white-space:nowrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chips button{border:1px solid #E65100;background:#FFF3E0;color:#E65100;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
+  .chips button:active{background:#E65100;color:#fff}
+  .erro{color:#D32F2F;font-size:12px;text-align:left;min-height:16px;margin-top:8px}
+  .sucesso{color:#2E7D32;font-size:13px;font-weight:700;text-align:center;margin-top:8px}
+  .btn{width:100%;padding:15px;border:none;border-radius:14px;background:#E65100;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(230,81,0,.4);margin-top:14px}
+  .btn:active{transform:scale(.98);background:#BF360C}
+  .voltar{display:block;text-align:center;margin-top:14px;color:#666;text-decoration:none;font-size:13px}
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+  .overlay.mostrar{display:flex}
+  .sheet{width:100%;max-width:420px;background:#fff;border-radius:26px 26px 20px 20px;padding:22px 20px 18px;animation:subir .28s ease;max-height:92vh;overflow:auto}
+  @keyframes subir{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .handle{width:44px;height:5px;background:#E0E0E0;border-radius:10px;margin:0 auto 16px}
+  .sheet-top{text-align:center}
+  .sheet-top .icone{width:64px;height:64px;background:#FFF3E0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 10px}
+  .sheet-top h3{font-size:20px;color:#222}
+  .sheet-top p{font-size:13px;color:#777;margin-top:4px}
+  .resumo{background:#F7F7F7;border-radius:16px;padding:14px;margin:16px 0}
+  .linha{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #E0E0E0;font-size:14px;color:#555}
+  .linha:last-child{border:none}
+  .linha b{color:#222}
+  .linha.destaque{font-size:17px}
+  .linha.destaque b{color:#E65100;font-size:19px}
+  .aviso{background:#FFF3E0;border:1px solid #FFCC80;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;color:#5D4037;margin-bottom:14px}
+  .btn-confirmar{width:100%;padding:15px;border:none;border-radius:14px;background:#E65100;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(230,81,0,.35)}
+  .btn-confirmar:active{transform:scale(.98)}
+  .btn-cancelar{width:100%;padding:14px;border:1px solid #E0E0E0;border-radius:14px;background:#fff;color:#555;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="home.html">‹</a><div><h2>Levantamento</h2><small id="nomeTop">Carregando...</small></div></div>
+  <div class="card">
+    <div style="margin-bottom:10px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="88" height="88"><rect width="200" height="200" rx="42" fill="#E65100"/><rect x="42" y="38" width="72" height="124" rx="12" fill="white"/><rect x="54" y="58" width="48" height="48" rx="4" fill="#E65100"/><rect x="70" y="46" width="16" height="4" rx="2" fill="#E65100"/><rect x="54" y="114" width="12" height="10" rx="2" fill="#E65100"/><rect x="72" y="114" width="12" height="10" rx="2" fill="#E65100"/><rect x="90" y="114" width="12" height="10" rx="2" fill="#E65100"/><rect x="54" y="130" width="12" height="10" rx="2" fill="#E65100"/><rect x="72" y="130" width="12" height="10" rx="2" fill="#E65100"/><rect x="90" y="130" width="12" height="10" rx="2" fill="#E65100"/><rect x="54" y="146" width="12" height="10" rx="2" fill="#E65100"/><rect x="72" y="146" width="12" height="10" rx="2" fill="#E65100"/><rect x="90" y="146" width="12" height="10" rx="2" fill="#E65100"/><path d="M82 32 q8 -8 16 0" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 24 q14 -14 28 0" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="rotate(28 128 110)"><rect x="92" y="88" width="88" height="52" rx="6" fill="white" stroke="#E65100" stroke-width="2"/><text x="136" y="122" font-family="Arial" font-size="30" font-weight="900" fill="#E65100" text-anchor="middle">$</text></g></svg>
+    </div>
+    <small>Saldo disponível</small>
+    <h1 id="saldoAtual">0,00 MT</h1>
+    <p>Conta: <span id="numeroTop"></span></p>
+    <p style="font-size:11px;opacity:.9;margin-top:6px">Emprestado: <b id="valorEmprestadoTop">0,00 MT</b></p>
+  </div>
+  <div class="form">
+    <label>Valor a levantar</label>
+    <div class="input-box"><input id="valor" type="number" inputmode="numeric" placeholder="Ex: 500" min="10"><span>MT</span></div>
+    <div class="chips">
+      <button type="button" onclick="porValor(100)">100 MT</button>
+      <button type="button" onclick="porValor(500)">500 MT</button>
+      <button type="button" onclick="porValor(1000)">1.000 MT</button>
+      <button type="button" onclick="porValor(5000)">5.000 MT</button>
+    </div>
+    <label>Código do agente / Loja</label>
+    <div class="input-box"><input id="agente" type="text" placeholder="Ex: 123456" maxlength="10"></div>
+    <div class="erro" id="erro"></div>
+    <div class="sucesso" id="sucesso"></div>
+    <button class="btn" onclick="abrirConfirmacao()">Confirmar Levantamento</button>
+    <a class="voltar" href="home.html">← Voltar para Início</a>
+  </div>
+</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this) fecharConfirmacao()">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-top"><div class="icone">💸</div><h3>Confirmar Levantamento</h3><p>Revê os dados antes de confirmar. Podes cancelar a qualquer momento.</p></div>
+    <div class="resumo">
+      <div class="linha"><span>Conta</span><b id="resConta">-</b></div>
+      <div class="linha"><span>Nome</span><b id="resNome">-</b></div>
+      <div class="linha"><span>Código do agente</span><b id="resAgente">-</b></div>
+      <div class="linha"><span>Saldo atual</span><b id="resSaldoAntes">-</b></div>
+      <div class="linha destaque"><span>Valor a levantar</span><b id="resValor">-</b></div>
+      <div class="linha"><span>Saldo depois</span><b id="resSaldoDepois">-</b></div>
+    </div>
+    <div class="aviso">✅ <b>Sem nenhum pagamento extra.</b><br>Não precisas enviar nenhum valor para confirmar este levantamento. O valor será descontado apenas do teu saldo Txuna acima.</div>
+    <button class="btn-confirmar" onclick="confirmarLevantamento()">Confirmar e Levantar</button>
+    <button class="btn-cancelar" onclick="fecharConfirmacao()">Cancelar</button>
+  </div>
+</div>
+<script>
+  function limparNumero(n){
+    let s = (n || '').replace(/\D/g,'');
+    if(s.length > 9 && s.startsWith('258')) s = s.slice(3);
+    return s;
+  }
+  localStorage.removeItem('txuna_saldo');
+
+  const nome = localStorage.getItem('txuna_nome');
+  const numero = localStorage.getItem('txuna_numero');
+  if(!nome){ window.location.href = 'login.html'; }
+  else {
+    document.getElementById('nomeTop').textContent = nome;
+    document.getElementById('numeroTop').textContent = numero || '';
+  }
+  const meuNumero = limparNumero(numero);
+  const chaveSaldo = 'txuna_saldo_' + meuNumero;
+  const chaveHistorico = 'txuna_historico_' + meuNumero;
+
+  let valorPendente = 0;
+  let agentePendente = '';
+
+  function mostrarSaldo(){
+    // SÓ POR NÚMERO - IGUAL À HOME E AO EMPRÉSTIMO
+    const saldo = Number(localStorage.getItem(chaveSaldo) || 0);
+    const emprestado = Number(localStorage.getItem('txuna_emprestado_' + meuNumero) || 0);
+    document.getElementById('saldoAtual').textContent = saldo.toLocaleString('pt-MZ',{minimumFractionDigits:2}) + ' MT';
+    document.getElementById('valorEmprestadoTop').textContent = emprestado.toLocaleString('pt-MZ',{minimumFractionDigits:2}) + ' MT';
+    return saldo;
+  }
+  mostrarSaldo();
+  window.addEventListener('pageshow', mostrarSaldo);
+  setInterval(mostrarSaldo, 1000);
+
+  function porValor(v){ document.getElementById('valor').value = v; }
+
+  function abrirConfirmacao(){
+    const valor = Number(document.getElementById('valor').value);
+    const agente = document.getElementById('agente').value.trim();
+    const erro = document.getElementById('erro');
+    const sucesso = document.getElementById('sucesso');
+    if(!valor || valor < 10){ erro.textContent = 'O valor mínimo é 10 MT.'; sucesso.textContent = ''; return; }
+    if(!agente){ erro.textContent = 'Escreve o código do agente.'; sucesso.textContent = ''; return; }
+    const saldoAtual = Number(localStorage.getItem(chaveSaldo) || 0);
+    if(valor > saldoAtual){ erro.textContent = 'Saldo insuficiente! Tens apenas ' + saldoAtual.toLocaleString('pt-MZ') + ' MT.'; sucesso.textContent = ''; return; }
+    erro.textContent = '';
+    valorPendente = valor;
+    agentePendente = agente;
+    document.getElementById('resConta').textContent = numero || '-';
+    document.getElementById('resNome').textContent = nome || '-';
+    document.getElementById('resAgente').textContent = agente;
+    document.getElementById('resSaldoAntes').textContent = saldoAtual.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('resValor').textContent = valor.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('resSaldoDepois').textContent = (saldoAtual - valor).toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('overlay').classList.add('mostrar');
+  }
+  function fecharConfirmacao(){ document.getElementById('overlay').classList.remove('mostrar'); }
+  function confirmarLevantamento(){
+    const saldoAtual = Number(localStorage.getItem(chaveSaldo) || 0);
+    const novoSaldo = saldoAtual - valorPendente;
+    localStorage.setItem(chaveSaldo, novoSaldo);
+    let hist = JSON.parse(localStorage.getItem(chaveHistorico) || '[]');
+    hist.unshift({tipo:'Levantamento', valor: -valorPendente, data: new Date().toLocaleString('pt-MZ'), agente: agentePendente});
+    localStorage.setItem(chaveHistorico, JSON.stringify(hist));
+    fecharConfirmacao();
+    mostrarSaldo();
+    document.getElementById('sucesso').textContent = 'Levantamento de ' + valorPendente + ' MT feito! Novo saldo: ' + novoSaldo.toLocaleString('pt-MZ') + ' MT. A ir para a Home...';
+    setTimeout(() => { window.location.href = 'home.html'; }, 1400);
+  }
+</script>
+</body>
+</html>

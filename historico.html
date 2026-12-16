@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txuna - Atividade Recente</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{min-height:100vh;background:url('foto1.png') no-repeat center center/cover;padding:16px;padding-bottom:90px;position:relative}
+  body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(230,81,0,.30));z-index:0}
+  .wrap{position:relative;z-index:1;max-width:420px;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:12px;color:#fff;margin:10px 0 16px}
+  .topbar a{width:38px;height:38px;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:20px}
+  .topbar h2{font-size:18px}
+  .topbar small{opacity:.9}
+  .resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+  .resumo div{background:rgba(255,255,255,.18);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px;text-align:center;color:#fff}
+  .resumo small{font-size:11px;opacity:.9}
+  .resumo b{font-size:16px;display:block;margin-top:3px}
+  .filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtros button{white-space:nowrap;border:none;padding:9px 16px;border-radius:20px;font-weight:700;font-size:12px;cursor:pointer;background:rgba(255,255,255,.95);color:#555}
+  .filtros button.ativo{background:#E65100;color:#fff;box-shadow:0 6px 15px rgba(230,81,0,.4)}
+  .pesquisa{background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .pesquisa input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
+  .lista{background:rgba(255,255,255,.97);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .item{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;cursor:pointer}
+  .item:last-child{border:none}
+  .item:active{background:#FFF3E0}
+  .icone{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .icone.emp{background:#FFF3E0}
+  .icone.lev{background:#FFEBEE}
+  .icone.dep{background:#E8F5E9}
+  .info{flex:1;min-width:0}
+  .info b{font-size:14px;color:#222;display:block}
+  .info small{font-size:11px;color:#888}
+  .valor{text-align:right;flex-shrink:0}
+  .valor b{font-size:15px;display:block}
+  .valor small{font-size:11px;color:#E65100;font-weight:700}
+  .pos{color:#2E7D32}
+  .neg{color:#C62828}
+  .vazio{text-align:center;padding:40px 20px;color:#777}
+  .vazio .big{font-size:44px;margin-bottom:10px}
+  .vazio p{font-size:13px;line-height:1.6}
+  .bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);display:flex;justify-content:space-around;padding:10px 0;z-index:10;border-top:1px solid #eee}
+  .bottom a{text-decoration:none;color:#888;font-size:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bottom a.ativo{color:#E65100}
+  .bottom svg{width:24px;height:24px}
+  /* COMPROVATIVO */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+  .overlay.mostrar{display:flex}
+  .sheet{width:100%;max-width:420px;background:#fff;border-radius:26px 26px 20px 20px;padding:0;animation:subir .28s ease;max-height:92vh;overflow:auto}
+  @keyframes subir{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .comp-top{background:#E65100;color:#fff;padding:22px 20px 18px;text-align:center;border-radius:26px 26px 0 0;position:relative}
+  .comp-top .fechar{position:absolute;top:14px;right:14px;width:32px;height:32px;background:rgba(255,255,255,.25);border:none;border-radius:50%;color:#fff;font-size:18px;cursor:pointer}
+  .comp-top .check{width:56px;height:56px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px}
+  .comp-top h3{font-size:19px}
+  .comp-top p{font-size:12px;opacity:.9;margin-top:4px}
+  .comp-valor{text-align:center;padding:18px 20px 6px}
+  .comp-valor small{color:#888;font-size:12px}
+  .comp-valor h2{font-size:32px;color:#222;margin-top:2px}
+  .comp-valor .ok{color:#2E7D32;font-size:12px;font-weight:800;background:#E8F5E9;padding:5px 12px;border-radius:20px;display:inline-block;margin-top:8px}
+  .comp-detalhes{padding:14px 20px}
+  .linha{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #E0E0E0;font-size:14px;color:#555}
+  .linha:last-child{border:none}
+  .linha b{color:#222;text-align:right;max-width:60%;word-break:break-word}
+  .comp-codigo{background:#F7F7F7;border:1px dashed #BDBDBD;border-radius:12px;padding:12px;text-align:center;margin:6px 20px 14px}
+  .comp-codigo small{color:#888;font-size:11px}
+  .comp-codigo b{font-size:17px;letter-spacing:1px;display:block;margin-top:2px;color:#222}
+  .comp-btns{padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .comp-btns button{padding:13px;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;border:none}
+  .btn-laranja{background:#E65100;color:#fff}
+  .btn-branco{background:#fff;color:#333;border:1px solid #E0E0E0 !important}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:11px 18px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+  .toast.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="home.html">‹</a><div><h2>Atividade Recente</h2><small id="nomeTop">Carregando...</small></div></div>
+
+  <div class="resumo">
+    <div><small>Entradas</small><b id="totalEntradas" style="color:#7CFC00">0 MT</b></div>
+    <div><small>Saídas</small><b id="totalSaidas" style="color:#FFB3B3">0 MT</b></div>
+    <div><small>Transações</small><b id="totalQtd">0</b></div>
+  </div>
+
+  <div class="filtros">
+    <button class="ativo" id="fTodos" onclick="filtrar('todos')">Todas</button>
+    <button id="fEmp" onclick="filtrar('Empréstimo')">💰 Empréstimos</button>
+    <button id="fLev" onclick="filtrar('Levantamento')">💸 Levantamentos</button>
+    <button id="fDep" onclick="filtrar('Depósito')">⬆️ Depósitos</button>
+  </div>
+
+  <div class="pesquisa">🔍 <input id="busca" placeholder="Pesquisar por valor, data, agente..." oninput="renderizar()"></div>
+
+  <div class="lista" id="lista"></div>
+</div>
+
+<div class="bottom">
+  <a href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início</a>
+  <a href="historico.html" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Atividade</a>
+
+</div>
+
+<!-- COMPROVATIVO -->
+<div class="overlay" id="overlay" onclick="if(event.target===this) fechar()">
+  <div class="sheet">
+    <div class="comp-top">
+      <button class="fechar" onclick="fechar()">✕</button>
+      <div class="check">✅</div>
+      <h3 id="cTitulo">Comprovativo</h3>
+      <p>Txuna • Transação confirmada</p>
+    </div>
+    <div class="comp-valor">
+      <small id="cSub">Valor</small>
+      <h2 id="cValor">0 MT</h2>
+      <span class="ok">● CONCLUÍDA</span>
+    </div>
+    <div class="comp-detalhes">
+      <div class="linha"><span>Tipo</span><b id="cTipo">-</b></div>
+      <div class="linha"><span>Nome</span><b id="cNome">-</b></div>
+      <div class="linha"><span>Conta</span><b id="cConta">-</b></div>
+      <div class="linha"><span>Data e Hora</span><b id="cData">-</b></div>
+      <div class="linha" id="linhaMotivo"><span>Motivo</span><b id="cMotivo">-</b></div>
+      <div class="linha" id="linhaMeses"><span>Prazo</span><b id="cMeses">-</b></div>
+      <div class="linha" id="linhaAgente"><span>Agente / Loja</span><b id="cAgente">-</b></div>
+      <div class="linha"><span>Saldo depois</span><b id="cSaldoDepois">-</b></div>
+      <div class="linha"><span>Estado</span><b style="color:#2E7D32">Sucesso ✅</b></div>
+    </div>
+    <div class="comp-codigo"><small>CÓDIGO DE REFERÊNCIA</small><b id="cRef">TXN-000000</b></div>
+    <div class="comp-btns">
+      <button class="btn-branco" onclick="copiarComp()">📋 Copiar</button>
+      <button class="btn-laranja" onclick="partilharComp()">📤 Partilhar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copiado! ✅</div>
+
+<script>
+  function limparNumero(n){ let s=(n||'').replace(/\D/g,''); if(s.length>9 && s.startsWith('258')) s=s.slice(3); return s; }
+  const nome = localStorage.getItem('txuna_nome');
+  const numero = localStorage.getItem('txuna_numero');
+  if(!nome){ window.location.href='login.html'; }
+  document.getElementById('nomeTop').textContent = nome + ' • ' + (numero||'');
+  const meuNumero = limparNumero(numero);
+  const chaveHistorico = 'txuna_historico_' + meuNumero;
+  const chaveSaldo = 'txuna_saldo_' + meuNumero;
+
+  let filtroAtual = 'todos';
+  let itemAberto = null;
+
+  function getHist(){
+    try{ return JSON.parse(localStorage.getItem(chaveHistorico) || '[]'); }catch(e){ return []; }
+  }
+  // Garante que cada item tem ID / referência
+  function normalizar(hist){
+    return hist.map((h,i)=>{
+      if(!h.ref) h.ref = 'TXN-' + String(Date.now()).slice(-6) + String(i).padStart(3,'0');
+      if(!h.data) h.data = new Date().toLocaleString('pt-MZ');
+      return h;
+    });
+  }
+
+  function filtrar(tipo){
+    filtroAtual = tipo;
+    document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));
+    if(tipo==='todos') document.getElementById('fTodos').classList.add('ativo');
+    if(tipo==='Empréstimo') document.getElementById('fEmp').classList.add('ativo');
+    if(tipo==='Levantamento') document.getElementById('fLev').classList.add('ativo');
+    if(tipo==='Depósito') document.getElementById('fDep').classList.add('ativo');
+    renderizar();
+  }
+
+  function renderizar(){
+    let hist = normalizar(getHist());
+    localStorage.setItem(chaveHistorico, JSON.stringify(hist));
+    const busca = (document.getElementById('busca').value || '').toLowerCase();
+    let filtrada = hist.filter(h=>{
+      if(filtroAtual!=='todos' && h.tipo!==filtroAtual) return false;
+      if(busca){
+        const txt = (h.tipo+' '+h.valor+' '+h.data+' '+(h.motivo||'')+' '+(h.agente||'')).toLowerCase();
+        if(!txt.includes(busca)) return false;
+      }
+      return true;
+    });
+    // Totais
+    let entradas=0, saidas=0;
+    hist.forEach(h=>{ if(Number(h.valor)>0) entradas+=Number(h.valor); else saidas+=Math.abs(Number(h.valor)); });
+    document.getElementById('totalEntradas').textContent = entradas.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('totalSaidas').textContent = saidas.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('totalQtd').textContent = hist.length;
+
+    const lista = document.getElementById('lista');
+    if(filtrada.length===0){
+      lista.innerHTML = '<div class="vazio"><div class="big">🧾</div><b>Sem transações ainda</b><p>Faz um depósito, empréstimo ou levantamento<br>e o comprovativo aparece aqui.</p></div>';
+      return;
+    }
+    lista.innerHTML = filtrada.map((h,i)=>{
+      const v = Number(h.valor||0);
+      const positivo = v>=0;
+      let icone='💰', classe='emp';
+      if(h.tipo==='Levantamento'){ icone='💸'; classe='lev'; }
+      if(h.tipo==='Depósito'){ icone='⬆️'; classe='dep'; }
+      if(h.tipo==='Empréstimo'){ icone='💰'; classe='emp'; }
+      const idx = hist.indexOf(h);
+      return '<div class="item" onclick="abrirComp('+idx+')">'
+                + '<div class="icone '+classe+'">'+icone+'</div>'
+                + '<div class="info"><b>'+h.tipo+'</b><small>'+(h.data||'')+' • '+(h.motivo||h.agente||'Txuna')+'</small></div>'
+                + '<div class="valor"><b class="'+(positivo?'pos':'neg')+'">'+(positivo?'+':'')+v.toLocaleString('pt-MZ')+' MT</b><small>Ver comprovativo ›</small></div>'
+                + '</div>';
+    }).join('');
+  }
+
+  function abrirComp(idx){
+    const hist = getHist();
+    const h = hist[idx];
+    if(!h) return;
+    itemAberto = h;
+    const v = Number(h.valor||0);
+    document.getElementById('cTitulo').textContent = 'Comprovativo - ' + h.tipo;
+    document.getElementById('cSub').textContent = h.tipo;
+    document.getElementById('cValor').textContent = (v>=0?'+':'') + v.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('cTipo').textContent = h.tipo;
+    document.getElementById('cNome').textContent = nome;
+    document.getElementById('cConta').textContent = numero || '-';
+    document.getElementById('cData').textContent = h.data || '-';
+    document.getElementById('cMotivo').textContent = h.motivo || '-';
+    document.getElementById('cMeses').textContent = h.meses ? h.meses + ' meses' : '-';
+    document.getElementById('cAgente').textContent = h.agente || '-';
+    document.getElementById('linhaMotivo').style.display = h.motivo ? 'flex' : 'none';
+    document.getElementById('linhaMeses').style.display = h.meses ? 'flex' : 'none';
+    document.getElementById('linhaAgente').style.display = h.agente ? 'flex' : 'none';
+    const saldoAtual = Number(localStorage.getItem(chaveSaldo)||0);
+    document.getElementById('cSaldoDepois').textContent = saldoAtual.toLocaleString('pt-MZ') + ' MT';
+    document.getElementById('cRef').textContent = h.ref || 'TXN-000000';
+    document.getElementById('overlay').classList.add('mostrar');
+  }
+  function fechar(){ document.getElementById('overlay').classList.remove('mostrar'); }
+
+  function textoComp(){
+    if(!itemAberto) return '';
+    const v = Number(itemAberto.valor||0);
+    return '=== COMPROVATIVO TXUNA ===\n'
+            + 'Tipo: ' + itemAberto.tipo + '\n'
+            + 'Nome: ' + nome + '\n'
+            + 'Conta: ' + numero + '\n'
+            + 'Valor: ' + (v>=0?'+':'') + v.toLocaleString('pt-MZ') + ' MT\n'
+            + 'Data: ' + (itemAberto.data||'') + '\n'
+            + (itemAberto.motivo ? 'Motivo: ' + itemAberto.motivo + '\n' : '')
+            + (itemAberto.meses ? 'Prazo: ' + itemAberto.meses + ' meses\n' : '')
+            + (itemAberto.agente ? 'Agente: ' + itemAberto.agente + '\n' : '')
+            + 'Ref: ' + (itemAberto.ref||'') + '\n'
+            + 'Estado: Sucesso ✅';
+  }
+  function mostrarToast(msg){
+    const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('mostrar');
+    setTimeout(()=>t.classList.remove('mostrar'),2000);
+  }
+  function copiarComp(){
+    const txt = textoComp();
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>mostrarToast('Comprovativo copiado! ✅'));
+    else mostrarToast('Copia manual: ' + txt);
+  }
+  function partilharComp(){
+    const txt = textoComp();
+    if(navigator.share){ navigator.share({title:'Comprovativo Txuna', text:txt}).catch(()=>{}); }
+    else copiarComp();
+  }
+  renderizar();
+  setInterval(renderizar, 2000);
+</script>
+</body>
+</html>

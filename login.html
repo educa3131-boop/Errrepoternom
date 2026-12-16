@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txuna - Entrar</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{min-height:100vh;background:url('foto.png') no-repeat center center/cover;display:flex;align-items:center;justify-content:center;padding:20px;position:relative}
+  body::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(230,81,0,.25));z-index:0}
+  .card{position:relative;z-index:1;width:100%;max-width:390px;background:rgba(255,255,255,0.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.35);border-radius:24px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#fff;text-align:center}
+  h1{font-size:22px;line-height:1.2}
+  h1 span{color:#FFCC80}
+  p.sub{font-size:13px;opacity:.9;margin:8px 0 22px}
+  label{display:block;text-align:left;font-size:13px;margin-bottom:6px;margin-top:12px;font-weight:600}
+  .phone-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:14px;padding:4px 4px 4px 12px;border:2px solid transparent}
+  .phone-box:focus-within{border-color:#E65100}
+  .prefix{color:#E65100;font-weight:800;font-size:16px;white-space:nowrap;border-right:1px solid #ddd;padding-right:8px}
+  input{flex:1;border:none;outline:none;background:transparent;padding:13px 8px;font-size:16px;letter-spacing:1px;color:#222}
+  input::placeholder{color:#999;letter-spacing:1px}
+  .erro{color:#FFD54F;font-size:12px;text-align:left;min-height:16px;margin:8px 0 4px}
+  button{width:100%;padding:15px;border:none;border-radius:14px;background:#E65100;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(230,81,0,.45);margin-top:10px}
+  button:active{transform:scale(.98);background:#BF360C}
+  .footer{font-size:11px;opacity:.8;margin-top:16px}
+  .footer a{color:#FFCC80;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="text-align:center;margin-bottom:12px">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="110" height="110">
+      <rect width="200" height="200" rx="42" fill="#E65100"/>
+      <rect x="42" y="38" width="72" height="124" rx="12" fill="white"/>
+      <rect x="54" y="58" width="48" height="48" rx="4" fill="#E65100"/>
+      <rect x="70" y="46" width="16" height="4" rx="2" fill="#E65100"/>
+      <rect x="54" y="114" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="72" y="114" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="90" y="114" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="54" y="130" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="72" y="130" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="90" y="130" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="54" y="146" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="72" y="146" width="12" height="10" rx="2" fill="#E65100"/>
+      <rect x="90" y="146" width="12" height="10" rx="2" fill="#E65100"/>
+      <path d="M82 32 q8 -8 16 0" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M82 24 q14 -14 28 0" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g transform="rotate(28 128 110)">
+        <rect x="92" y="88" width="88" height="52" rx="6" fill="white" stroke="#E65100" stroke-width="2"/>
+        <text x="136" y="122" font-family="Arial" font-size="30" font-weight="900" fill="#E65100" text-anchor="middle">$</text>
+      </g>
+    </svg>
+  </div>
+
+  <h1>Bem-vindo à empresa<br><span>Txuna</span></h1>
+  <p class="sub">Entra com o teu nome e número para continuar</p>
+
+  <label for="nome">Nome completo</label>
+  <div class="phone-box">
+    <input id="nome" type="text" placeholder="Ex: João Silva" autocomplete="off">
+  </div>
+
+  <label for="numero">Número de telefone</label>
+  <div class="phone-box">
+    <span class="prefix">+258</span>
+    <input id="numero" type="tel" inputmode="numeric" maxlength="9" placeholder="8X XXX XXXX" autocomplete="off">
+  </div>
+
+  <div class="erro" id="erro"></div>
+  <button onclick="entrar()">Continuar</button>
+  <p class="footer">Ao continuar aceitas os <a href="termos e privacidade.html">Termos e Privacidade</a><br>Txuna © 2026</p>
+</div>
+
+<script>
+const insultos = ["porra","merda","caralho","foda","bosta","puta","cu","paneleiro","otario","idiota","burro","fdp","vaca","cabrão","merd"];
+
+function entrar(){
+  const nomeCampo = document.getElementById('nome');
+  const campo = document.getElementById('numero');
+  const erro = document.getElementById('erro');
+  let nome = nomeCampo.value.trim().replace(/\s+/g,' ');
+  let num = campo.value.replace(/\D/g, '');
+
+  // Nome tem que ser 2 nomes
+  let partes = nome.split(' ').filter(n => n.length > 1);
+  if(partes.length < 2){
+    erro.textContent = 'Escreve o nome completo, ex: João Silva';
+    return;
+  }
+  // Só letras
+  if(!/^[A-Za-zÀ-ÿ\s]+$/.test(nome)){
+    erro.textContent = 'Nome só pode ter letras.';
+    return;
+  }
+  // Sem insultos
+  let nomeBaixo = nome.toLowerCase();
+  if(insultos.some(p => nomeBaixo.includes(p))){
+    erro.textContent = 'Esse nome não é permitido.';
+    return;
+  }
+  if(num.length !== 9){
+    erro.textContent = 'Escreve os 9 dígitos do número.';
+    return;
+  }
+  if(!['84','85','86','87'].includes(num.slice(0,2))){
+    erro.textContent = 'Número tem que começar com 84, 85, 86 ou 87.';
+    return;
+  }
+
+  erro.textContent = '';
+  // Guarda para a home
+  localStorage.setItem('txuna_nome', nome);
+  localStorage.setItem('txuna_numero', '+258 ' + num);
+  window.location.href = 'home.html';
+}
+
+const input = document.getElementById('numero');
+input.addEventListener('input', () => {
+  input.value = input.value.replace(/\D/g,'').slice(0,9);
+});
+</script>
+</body>
+</html>
