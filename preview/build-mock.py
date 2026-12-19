@@ -2,39 +2,55 @@
 """Build static preview mocks (jornal-home/jornal-post) from template-jornal-responsivo.xml."""
 import re, os
 
-SRC = os.path.join(os.path.dirname(__file__), '..', 'template-jornal-responsivo.xml')
+import sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'template-jornal-responsivo.xml')
+if not os.path.isabs(SRC): SRC = os.path.join(os.path.dirname(__file__), SRC)
 src = open(SRC).read()
 
 i0 = src.find('<![CDATA[', src.find('<b:skin')); i1 = src.find(']]></b:skin>')
 css = src[i0+9:i1]
 # strip Blogger Variable declarations + stray comment close (mock has no
 # server-side skin processing; raw <Variable> text breaks CSS error recovery)
-css, _n = re.subn(r'\*/\s*(?:<Variable[^>]*/>\s*)+\*/', '*/', css, count=1)
-assert _n == 1, 'skin header cleanup did not match'
+_mk = css.find('/* ===== Reset & base ===== */')
+if _mk != -1:
+    css = css[_mk:]
+else:
+    css, _n = re.subn(r'\*/\s*(?:<Variable[^>]*/>\s*)+\*/', '*/', css, count=1)
+    assert _n == 1, 'skin header cleanup did not match'
 for k, v in {'$(accent.color)': '#cf1322', '$(link.color)': '#1257c4', '$(text.color)': '#17191d',
              '$(muted.color)': '#616a76', '$(bg.color)': '#f5f6f8', '$(footer.color)': '#0f1318',
              '$(body.font)': '16px Inter, sans-serif', '$(title.font)': 'bold 16px Inter, sans-serif'}.items():
     css = css.replace(k, v)
 assert not re.findall(r'\$\([a-zA-Z.]+\)', css)
 
-b0 = src.find('<body>'); b1 = src.find('<script>\n//<![CDATA[')
+_bm = re.search(r'<body[^>]*>', src); assert _bm, 'no <body>'
+b0 = _bm.start(); b1 = src.find('<script>\n//<![CDATA[')
+assert b1 > b0, 'main script not after body'
 body = src[b0:b1]
 body = re.sub(r"<b:include[^>]*/>", '', body)
 body = re.sub(r"</?b:section[^>]*>", '', body)
+body = re.sub(r"<b:if cond='!data:isFeed'>", '', body)
 body = re.sub(r"expr:href='[^']*'", "href='#'", body)
 body = body.replace('<data:blog.title/>', 'Afro World News')
 s1 = src.find('</script>', b1) + len('</script>')
 script = src[b1:s1]
 
 head = src[:b0]
-head = re.sub(r"<b:include[^>]*/>", '', head)
-head = re.sub(r"<title>.*?</title>", "<title>Afro World News — Pré-visualização</title>", head, flags=re.S)
-head = re.sub(r"<b:if cond='data:view.description'>.*?</b:if>", '', head, flags=re.S)
-head = re.sub(r"<script type='application/ld\+json'>.*?</script>", '', head, flags=re.S)
-head = re.sub(r"<link expr:href[^>]*/>", '', head)
-i0 = head.find('<b:skin'); i1 = head.find('</b:skin>') + len('</b:skin>')
-assert i0 != -1 and i1 > i0
-head = head[:i0] + '<style>\n' + css + '\n</style>' + head[i1:]
+if '<b:defaultmarkups' in head:
+    head = ("<!DOCTYPE html>\n<html><head><meta charset='utf-8'/>"
+            "<meta content='width=device-width, initial-scale=1' name='viewport'/>"
+            "<title>Afro World News — Pré-visualização</title>"
+            "<style>\n" + css + "\n</style></head>")
+    b0_fix = None
+if '<b:defaultmarkups' not in src[:b0]:
+  head = re.sub(r"<b:include[^>]*/>", '', head)
+  head = re.sub(r"<title>.*?</title>", "<title>Afro World News — Pré-visualização</title>", head, flags=re.S)
+  head = re.sub(r"<b:if cond='data:view.description'>.*?</b:if>", '', head, flags=re.S)
+  head = re.sub(r"<script type='application/ld\+json'>.*?</script>", '', head, flags=re.S)
+  head = re.sub(r"<link expr:href[^>]*/>", '', head)
+  i0 = head.find('<b:skin'); i1 = head.find('</b:skin>') + len('</b:skin>')
+  assert i0 != -1 and i1 > i0
+  head = head[:i0] + '<style>\n' + css + '\n</style>' + head[i1:]
 assert not re.findall(r'<b:[a-zA-Z]+', head)
 
 
