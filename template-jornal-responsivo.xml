@@ -25,8 +25,6 @@ Name: Jornal Responsivo
 <Variable name="muted.color" description="Cor do texto secundário" type="color" default="#616a76" value="#616a76"/>
 <Variable name="bg.color" description="Fundo da página" type="color" default="#f5f6f8" value="#f5f6f8"/>
 <Variable name="footer.color" description="Fundo do rodapé" type="color" default="#0f1318" value="#0f1318"/>
-<Variable name="body.font" description="Fonte do texto" type="font" default="16px Inter, sans-serif" value="16px Inter, sans-serif"/>
-<Variable name="title.font" description="Fonte dos títulos" type="font" default="bold 16px Inter, sans-serif" value="bold 16px Inter, sans-serif"/>
 <![CDATA[
 /* ===== Reset & base ===== */
 *,*::before,*::after{box-sizing:border-box}
@@ -366,7 +364,7 @@ a.chip:hover{background:#a30e19;color:#fff}
 <!-- ===== Content ===== -->
 <div class='container shell'>
   <main id='main'>
-    <b:section class='main-section' id='main' maxwidgets='1' showaddelement='no'>
+    <b:section class='main-section' id='posts' maxwidgets='1' name='Notícias' showaddelement='no'>
       <b:widget id='Blog1' locked='true' title='Blog' type='Blog' version='2' visible='true'>
         <b:includable id='main' var='this'>
           <b:if cond='data:view.isError'>
@@ -639,7 +637,7 @@ a.chip:hover{background:#a30e19;color:#fff}
 
   <!-- ===== Sidebar ===== -->
   <aside aria-label='Barra lateral' class='sidebar'>
-    <b:section class='sidebar-section' id='sidebar' maxwidgets='6' showaddelement='yes'/>
+    <b:section class='sidebar-section' id='sidebar' maxwidgets='6' name='Barra lateral' showaddelement='yes'></b:section>
 
     <section class='widget-card'>
       <div class='section-head'><h3>Últimas notícias</h3></div>
