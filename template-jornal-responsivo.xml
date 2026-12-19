@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' expr:class='data:blog.languageDirection' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
-<meta charset='UTF-8'/>
+<meta expr:content='&quot;text/html; charset=&quot; + data:blog.encoding' http-equiv='Content-Type'/>
 <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
 <title><b:if cond='data:view.isHomepage'><data:blog.title/><b:else/><b:eval expr='data:view.title + &quot; | &quot; + data:blog.title'/></b:if></title>
@@ -12,8 +12,7 @@
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap' rel='stylesheet'/>
 <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"<data:blog.title.jsonEscaped/>","url":"<data:blog.homepageUrl.jsonEscaped/>","potentialAction":{"@type":"SearchAction","target":"<data:blog.homepageUrl.jsonEscaped/>search?q={q}","query-input":"required name=q"}}</script>
-<b:skin>
-/*
+<b:skin version='2.0.0'><![CDATA[/*
 -----------------------------------------------
 Blogger Template Style
 Name: Jornal Responsivo
@@ -25,7 +24,7 @@ Name: Jornal Responsivo
 <Variable name="muted.color" description="Cor do texto secundário" type="color" default="#616a76" value="#616a76"/>
 <Variable name="bg.color" description="Fundo da página" type="color" default="#f5f6f8" value="#f5f6f8"/>
 <Variable name="footer.color" description="Fundo do rodapé" type="color" default="#0f1318" value="#0f1318"/>
-<![CDATA[
+*/
 /* ===== Reset & base ===== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
