@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/run.js": { "maxDuration": 60 },
+    "api/runs.js": { "maxDuration": 15 },
+    "api/logs.js": { "maxDuration": 60 }
+  }
+}

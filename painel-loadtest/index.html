@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="Painel privado para executar testes de carga autorizados com k6.">
+  <title>Painel LoadTest</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0e13;--panel:#131923;--panel2:#171f2b;--line:#293444;--text:#edf2fa;--muted:#9aa8bb;--accent:#82e6bb;--accent-dark:#102c25;--danger:#ff8c8c;--amber:#f4c96b;--blue:#8bb9ff;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1b2d39 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.5}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:24px 16px 60px}.top{display:flex;align-items:center;gap:14px;margin:0 0 26px}.logo{height:44px;width:44px;display:grid;place-items:center;border:1px solid #3d6658;border-radius:14px;background:#14241f;color:var(--accent);font-weight:900;letter-spacing:-2px}.top h1{font-size:1.1rem;line-height:1.2;margin:0}.top p{margin:4px 0 0;color:var(--muted);font-size:.83rem}.badge{margin-left:auto;border:1px solid #335244;color:var(--accent);border-radius:999px;padding:5px 10px;font-size:.72rem;white-space:nowrap}.grid{display:grid;gap:18px}.card{background:linear-gradient(155deg,rgba(22,30,42,.98),rgba(15,20,29,.98));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 14px 40px #0002}.section-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}.section-number{height:30px;width:30px;flex:none;border:1px solid #365546;border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:750;font-size:.83rem}.section-head h2{font-size:1.08rem;margin:1px 0}.section-head p{color:var(--muted);font-size:.83rem;margin:4px 0 0}.field{margin:16px 0}.field label{display:block;font-size:.84rem;font-weight:650;margin:0 0 7px}.input{width:100%;height:46px;padding:0 13px;border:1px solid #344256;border-radius:11px;background:#0e141c;color:var(--text);outline:none}.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #82e6bb21}.hint{font-size:.76rem;color:var(--muted);margin:6px 0 0}.duration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{border:1px solid #344256;background:#101721;color:var(--text);border-radius:12px;min-height:65px;text-align:left;padding:10px 11px}.choice strong{display:block;font-size:.86rem}.choice span{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}.choice.active{border-color:var(--accent);background:var(--accent-dark);box-shadow:inset 0 0 0 1px #82e6bb33}.custom-row{margin-top:10px;display:none}.custom-row.show{display:block}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.calc-box{background:#0d141c;border:1px solid #263444;border-radius:12px;padding:12px}.calc-box span{display:block;color:var(--muted);font-size:.72rem}.calc-box strong{display:block;margin-top:4px;font-size:1.05rem;font-variant-numeric:tabular-nums}.warning{display:none;border:1px solid #76552b;background:#312516;color:#f5d59c;border-radius:11px;padding:10px 12px;font-size:.8rem;margin:12px 0}.warning.show{display:block}.danger{border-color:#743c3c;background:#291819;color:#ffb4b4}.switch{display:flex;align-items:center;gap:9px;font-size:.83rem;margin:15px 0;color:#d3dce8}.switch input{accent-color:var(--accent);width:17px;height:17px}.button{border:0;background:var(--accent);color:#092219;font-weight:800;border-radius:12px;padding:13px 17px;min-height:46px}.button:hover{filter:brightness(1.06)}.button:disabled{cursor:not-allowed;opacity:.48;filter:none}.button.secondary{border:1px solid #354458;background:#18212d;color:var(--text);font-weight:650}.button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.password-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:16px}.inline-error{min-height:20px;color:var(--danger);font-size:.8rem;margin:8px 0 0}.run-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 11px;border:1px solid #425064;background:#111923;font-size:.78rem;font-weight:750}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}.status.running .dot{background:var(--amber);box-shadow:0 0 10px #f4c96b99;animation:pulse 1.2s infinite}.status.done .dot{background:var(--accent)}.status.failed .dot{background:var(--danger)}@keyframes pulse{50%{opacity:.35}}.elapsed{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}.run-title{font-weight:700;margin:12px 0 4px;overflow-wrap:anywhere}.run-date{font-size:.75rem;color:var(--muted)}.terminal{margin-top:14px;background:#06090d;border:1px solid #26313e;border-radius:13px;height:280px;overflow:auto;padding:14px;color:#c3d5cc;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#394858 #0a0e13}.summary{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.summary.show{display:grid}.summary-box{padding:11px;border-radius:11px;border:1px solid var(--line);background:#0e141c}.summary-box span{display:block;color:var(--muted);font-size:.7rem}.summary-box strong{font-size:.93rem}.history{display:grid;gap:8px}.history-item{width:100%;border:1px solid #2b3746;background:#101721;color:var(--text);border-radius:12px;text-align:left;padding:12px;display:grid;gap:5px}.history-item:hover,.history-item.selected{border-color:#628d7c;background:#14211e}.history-title{font-size:.82rem;font-weight:700;overflow-wrap:anywhere}.history-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.72rem}.history-status{color:var(--accent)}.history-status.bad{color:var(--danger)}.empty{padding:16px;border:1px dashed #334052;border-radius:12px;color:var(--muted);font-size:.82rem;text-align:center}.footnote{font-size:.75rem;color:var(--muted);margin:14px 0 0}.hidden{display:none!important}
+    @media(min-width:760px){.wrap{padding:36px 24px 72px}.top{margin-bottom:30px}.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.card{padding:24px}.card.history-card{grid-column:1/-1}.duration-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.terminal{height:360px}.password-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}.password-row .field{margin:0}.summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="logo" aria-hidden="true">LT</div>
+      <div><h1>Painel LoadTest</h1><p>Testes k6 apenas em sites cuja propriedade foi confirmada.</p></div>
+      <span class="badge">PROPRIETÁRIO</span>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="new-test">
+        <div class="section-head"><span class="section-number">1</span><div><h2>Novo teste</h2><p>O site tem de servir o ficheiro de verificação antes de qualquer carga.</p></div></div>
+        <form id="run-form">
+          <div class="field"><label for="target-url">Link do site</label><input class="input" id="target-url" name="target_url" type="url" placeholder="https://exemplo.pt/pagina" autocomplete="url" required><p class="hint">Apenas HTTPS, domínio público próprio; sem endereços de plataformas, IPs ou parâmetros na URL.</p></div>
+          <div class="field"><label>Duração do teste</label>
+            <div class="duration-grid" id="duration-choices">
+              <button type="button" class="choice" data-minutes="5"><strong>5 min</strong><span>Teste rápido</span></button>
+              <button type="button" class="choice active" data-minutes="10"><strong>10 min</strong><span>Recomendado</span></button>
+              <button type="button" class="choice" data-minutes="30"><strong>30 min</strong><span>Completo</span></button>
+              <button type="button" class="choice" data-minutes="60"><strong>60 min</strong><span>Resistência</span></button>
+              <button type="button" class="choice" data-custom="true"><strong>Personalizado</strong><span>1 a 300 min</span></button>
+            </div>
+            <div class="custom-row" id="custom-duration"><label for="duration-minutes">Duração personalizada (minutos)</label><input class="input" id="duration-minutes" type="number" min="1" max="300" step="1" value="10"></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label for="requests">Pedidos</label><input class="input" id="requests" type="number" min="1" max="360000" step="1" value="1000" required></div>
+            <div class="field"><label for="per-minutes">A cada (min)</label><input class="input" id="per-minutes" type="number" min="1" max="300" step="1" value="3" required></div>
+          </div>
+          <div class="calc" aria-live="polite"><div class="calc-box"><span>Ritmo base calculado</span><strong id="rate-value">5,56 pedidos/s</strong></div><div class="calc-box"><span>Total previsto</span><strong id="total-value">≈ 3.333 pedidos</strong></div></div>
+          <div class="warning" id="rate-warning">O ritmo ultrapassa o limite de 20 pedidos/s. Reduza os pedidos ou aumente o intervalo.</div>
+          <label class="switch"><input id="enable-stress" type="checkbox"><span>Ativar stress opcional (5 → 20 pedidos/s, 1 min por patamar)</span></label>
+          <div class="field"><label for="panel-password">Palavra-passe do painel</label><input class="input" id="panel-password" type="password" autocomplete="current-password" required><p class="hint">Fica apenas nesta sessão do navegador; é enviada às APIs no cabeçalho seguro.</p></div>
+          <button class="button" id="start-button" type="submit">Iniciar teste</button>
+          <p class="inline-error" id="form-error" role="alert"></p>
+          <p class="footnote">Os testes enviam pedidos reais. Execute apenas em sites seus, com autorização e numa janela segura.</p>
+        </form>
+      </section>
+
+      <section class="card" id="test-logs">
+        <div class="section-head"><span class="section-number">2</span><div><h2>Logs do teste</h2><p>Atualização automática a cada 5 segundos.</p></div></div>
+        <div class="run-head"><span class="status" id="run-status"><i class="dot"></i><span id="status-label">Sem execução selecionada</span></span><span class="elapsed" id="elapsed">—</span></div>
+        <div class="run-title" id="run-title">Inicie um teste ou escolha uma execução do histórico.</div>
+        <div class="run-date" id="run-date"></div>
+        <pre class="terminal" id="terminal" aria-live="polite">À espera de uma execução…</pre>
+        <div class="button-row"><button class="button secondary" id="copy-logs" type="button" disabled>Copiar logs</button><a class="button secondary hidden" id="open-github" href="#" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a></div>
+        <div class="summary" id="report-summary">
+          <div class="summary-box"><span>Tempo médio</span><strong id="sum-average">—</strong></div>
+          <div class="summary-box"><span>p95</span><strong id="sum-p95">—</strong></div>
+          <div class="summary-box"><span>Erros</span><strong id="sum-errors">—</strong></div>
+          <div class="summary-box"><span>Pedidos/s</span><strong id="sum-rps">—</strong></div>
+        </div>
+      </section>
+
+      <section class="card history-card" id="history">
+        <div class="section-head"><span class="section-number">3</span><div><h2>Histórico</h2><p>As últimas 10 execuções do workflow; atualização a cada 20 segundos.</p></div><button class="button secondary" id="refresh-history" type="button" style="margin-left:auto;min-height:36px;padding:7px 11px;font-size:.78rem">Atualizar</button></div>
+        <div class="history" id="history-list"><div class="empty">A carregar histórico…</div></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const choices = [...document.querySelectorAll('.choice')];
+      let selectedMinutes = 10;
+      let currentRunId = null;
+      let currentRunUrl = null;
+      let lastLogs = '';
+      let logsTimer = null;
+      let elapsedTimer = null;
+      let currentCreatedAt = null;
+      let historyTimer = null;
+      let sessionPassword = '';
+      try { sessionPassword = sessionStorage.getItem('painel-loadtest-password') || ''; } catch {}
+      $('panel-password').value = sessionPassword;
+
+      function minutes() { return selectedMinutes === 'custom' ? Number($('duration-minutes').value) : Number(selectedMinutes); }
+      function calculate() {
+        const req = Number($('requests').value);
+        const every = Number($('per-minutes').value);
+        const duration = minutes();
+        const rps = req / (every * 60);
+        const baseTotal = Math.round(req * duration / every);
+        const total = baseTotal + ($('enable-stress').checked ? 3000 : 0);
+        $('rate-value').textContent = Number.isFinite(rps) ? `${rps.toLocaleString('pt-PT',{maximumFractionDigits:2})} pedidos/s` : '—';
+        $('total-value').textContent = Number.isFinite(total) ? `≈ ${total.toLocaleString('pt-PT')} pedidos` : '—';
+        const over = rps > 20;
+        $('rate-warning').classList.toggle('show', over);
+        const valid = Number.isInteger(req) && req > 0 && req <= 360000 && Number.isInteger(every) && every >= 1 && every <= 300 && Number.isInteger(duration) && duration >= 1 && duration <= 300;
+        $('start-button').disabled = over || !valid;
+      }
+      choices.forEach((button) => button.addEventListener('click', () => {
+        choices.forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        if (button.dataset.custom) {
+          selectedMinutes = 'custom';
+          $('custom-duration').classList.add('show');
+          $('duration-minutes').focus();
+        } else {
+          selectedMinutes = Number(button.dataset.minutes);
+          $('custom-duration').classList.remove('show');
+        }
+        calculate();
+      }));
+      ['requests','per-minutes','duration-minutes','enable-stress'].forEach((id) => $(id).addEventListener('input', calculate));
+      $('enable-stress').addEventListener('change', calculate);
+      $('panel-password').addEventListener('change', () => { if ($('panel-password').value) refreshHistory(); });
+
+      function authHeaders(extra = {}) {
+        sessionPassword = $('panel-password').value;
+        try { sessionStorage.setItem('painel-loadtest-password', sessionPassword); } catch {}
+        return { ...extra, 'x-panel-password': sessionPassword };
+      }
+      async function api(path, options = {}) {
+        const response = await fetch(path, { cache: 'no-store', ...options, headers: authHeaders(options.headers || {}) });
+        let body;
+        try { body = await response.json(); } catch { body = {}; }
+        if (!response.ok) throw new Error(body.error || `Pedido recusado (HTTP ${response.status}).`);
+        return body;
+      }
+      function localizedStatus(raw, conclusion) {
+        if (raw === 'queued' || raw === 'waiting' || raw === 'requested') return 'Na fila';
+        if (raw !== 'completed') return 'A correr';
+        return conclusion === 'success' ? 'Concluído' : 'Falhou';
+      }
+      function renderStatus(label) {
+        const status = $('run-status');
+        status.classList.remove('running','done','failed');
+        if (label === 'Na fila' || label === 'A correr') status.classList.add('running');
+        if (label === 'Concluído') status.classList.add('done');
+        if (label === 'Falhou') status.classList.add('failed');
+        $('status-label').textContent = label;
+      }
+      function elapsedText() {
+        if (!currentCreatedAt) { $('elapsed').textContent = '—'; return; }
+        const seconds = Math.max(0, Math.floor((Date.now() - new Date(currentCreatedAt).getTime()) / 1000));
+        const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+        $('elapsed').textContent = `Decorrido ${h ? `${h}h ` : ''}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      }
+      function showSummary(summary) {
+        const box = $('report-summary');
+        if (!summary) { box.classList.remove('show'); return; }
+        $('sum-average').textContent = summary.media_ms || '—';
+        $('sum-p95').textContent = summary.p95_ms || '—';
+        $('sum-errors').textContent = summary.erros || '—';
+        $('sum-rps').textContent = summary.pedidos_por_segundo ? `${summary.pedidos_por_segundo} ped/s` : '—';
+        box.classList.add('show');
+      }
+      function openRun(run) {
+        currentRunId = String(run.id);
+        currentRunUrl = run.url || '#';
+        currentCreatedAt = run.started_at || run.created_at || new Date().toISOString();
+        $('run-title').textContent = run.title || `Teste #${run.id}`;
+        $('run-date').textContent = currentCreatedAt ? new Date(currentCreatedAt).toLocaleString('pt-PT') : '';
+        $('open-github').href = currentRunUrl;
+        $('open-github').classList.remove('hidden');
+        $('terminal').textContent = 'A obter os logs…';
+        $('copy-logs').disabled = true;
+        lastLogs = '';
+        showSummary(run.summary || null);
+        renderStatus(localizedStatus(run.status, run.conclusion));
+        elapsedText();
+        clearInterval(elapsedTimer);
+        elapsedTimer = setInterval(elapsedText, 1000);
+        startLogsPolling();
+        $('test-logs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      async function pollLogs() {
+        if (!currentRunId) return;
+        try {
+          const data = await api(`/api/logs?run_id=${encodeURIComponent(currentRunId)}`);
+          if (String(data.id) !== currentRunId) return;
+          if (data.logs !== lastLogs) {
+            lastLogs = data.logs || '';
+            $('terminal').textContent = lastLogs || 'Ainda não há logs disponíveis.';
+            $('terminal').scrollTop = $('terminal').scrollHeight;
+            $('copy-logs').disabled = !lastLogs;
+          }
+          renderStatus(data.status);
+          currentCreatedAt = data.started_at || currentCreatedAt;
+          if (data.completed_at && (data.status === 'Concluído' || data.status === 'Falhou')) $('elapsed').textContent = `Terminado ${new Date(data.completed_at).toLocaleTimeString('pt-PT')}`;
+          else elapsedText();
+          $('run-title').textContent = data.title || $('run-title').textContent;
+          if (data.summary) showSummary(data.summary);
+          if (data.url) { currentRunUrl = data.url; $('open-github').href = data.url; }
+          if (data.status === 'Concluído' || data.status === 'Falhou') clearInterval(logsTimer);
+        } catch (error) {
+          $('terminal').textContent = `${lastLogs}${lastLogs ? '\n' : ''}[PAINEL] ${error.message}`;
+        }
+      }
+      function startLogsPolling() {
+        clearInterval(logsTimer);
+        pollLogs();
+        logsTimer = setInterval(pollLogs, 5000);
+      }
+      async function refreshHistory() {
+        try {
+          const data = await api('/api/runs');
+          const root = $('history-list');
+          root.replaceChildren();
+          if (!data.runs || !data.runs.length) {
+            root.innerHTML = '<div class="empty">Ainda não há testes neste workflow.</div>';
+            return;
+          }
+          data.runs.forEach((run) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `history-item${String(run.id) === currentRunId ? ' selected' : ''}`;
+            const title = document.createElement('span');
+            title.className = 'history-title';
+            title.textContent = run.title || `Teste #${run.id}`;
+            const meta = document.createElement('span');
+            meta.className = 'history-meta';
+            const date = document.createElement('time');
+            date.dateTime = run.created_at || '';
+            date.textContent = run.created_at ? new Date(run.created_at).toLocaleString('pt-PT') : 'Data indisponível';
+            const status = document.createElement('span');
+            const label = localizedStatus(run.status, run.conclusion);
+            status.className = `history-status${label === 'Falhou' ? ' bad' : ''}`;
+            status.textContent = label;
+            meta.append(date,status);
+            button.append(title,meta);
+            button.addEventListener('click', () => openRun(run));
+            root.append(button);
+          });
+        } catch (error) {
+          $('history-list').innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`;
+        }
+      }
+      function escapeHTML(text) { const element = document.createElement('span'); element.textContent = text; return element.innerHTML; }
+
+      $('run-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        $('form-error').textContent = '';
+        const duration = minutes();
+        if (!$('panel-password').value) { $('form-error').textContent = 'Introduza a palavra-passe do painel.'; return; }
+        const payload = {
+          target_url: $('target-url').value.trim(),
+          duration_minutes: duration,
+          requests: Number($('requests').value),
+          per_minutes: Number($('per-minutes').value),
+          enable_stress: $('enable-stress').checked,
+        };
+        $('start-button').disabled = true;
+        $('start-button').textContent = 'A verificar propriedade…';
+        try {
+          const run = await api('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          openRun(run);
+          refreshHistory();
+        } catch (error) {
+          $('form-error').textContent = error.message;
+        } finally {
+          $('start-button').textContent = 'Iniciar teste';
+          calculate();
+        }
+      });
+      $('copy-logs').addEventListener('click', async () => {
+        if (!lastLogs) return;
+        try { await navigator.clipboard.writeText(lastLogs); $('copy-logs').textContent = 'Copiado'; setTimeout(() => $('copy-logs').textContent = 'Copiar logs', 1500); }
+        catch { $('form-error').textContent = 'Não foi possível copiar os logs neste navegador.'; }
+      });
+      $('refresh-history').addEventListener('click', refreshHistory);
+      calculate();
+      refreshHistory();
+      historyTimer = setInterval(refreshHistory, 20000);
+      window.addEventListener('beforeunload', () => { clearInterval(historyTimer); clearInterval(logsTimer); clearInterval(elapsedTimer); });
+    })();
+  </script>
+</body>
+</html>
