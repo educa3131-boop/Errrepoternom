@@ -1,0 +1,2 @@
+# Uma URL absoluta por linha. Somente HTTPS no host autorizado arwf.org.
+https://arwf.org/4/8453fd5303906b38415ba939c24ccb17

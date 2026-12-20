@@ -1,0 +1,9 @@
+{
+  "name": "painel-loadtest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel privado, sem dependências, para despachar e acompanhar testes k6 autorizados.",
+  "engines": {
+    "node": "20.x"
+  }
+}

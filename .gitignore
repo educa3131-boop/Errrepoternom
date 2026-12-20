@@ -1,0 +1,4 @@
+# Artefactos de execução do teste de carga
+/artifacts/
+/results/relatorio-carga.md
+/results/k6-summary.json

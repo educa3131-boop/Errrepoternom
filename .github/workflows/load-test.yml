@@ -1,0 +1,100 @@
+name: Teste de carga
+
+run-name: "Teste ${{ inputs.target_url }} — ${{ inputs.duration_minutes }} min"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: URL HTTPS do site cuja propriedade foi verificada
+        type: string
+        required: true
+      duration_minutes:
+        description: Duração da carga base em minutos (1–300)
+        type: number
+        required: true
+        default: 10
+      requests:
+        description: Pedidos por intervalo
+        type: number
+        required: true
+        default: 1000
+      per_minutes:
+        description: Intervalo em minutos
+        type: number
+        required: true
+        default: 3
+      enable_stress:
+        description: Ativar stress gradual de 5 a 20 pedidos/s
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: loadtest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  load-test:
+    name: Teste autorizado com k6
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      TARGET_URL: ${{ inputs.target_url }}
+      DURATION_MINUTES: ${{ inputs.duration_minutes }}
+      REQUESTS: ${{ inputs.requests }}
+      PER_MINUTES: ${{ inputs.per_minutes }}
+      ENABLE_STRESS: ${{ inputs.enable_stress }}
+      LOADTEST_TOKEN: ${{ secrets.LOADTEST_TOKEN }}
+    steps:
+      - name: Obter o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validar campos e limites
+        id: validate
+        run: bash scripts/validate-inputs.sh
+
+      - name: Confirmar propriedade do site
+        id: verify
+        if: steps.validate.outcome == 'success'
+        run: bash scripts/verify-ownership.sh
+
+      - name: Instalar k6
+        if: steps.verify.outcome == 'success'
+        uses: grafana/setup-k6-action@v1
+
+      - name: Executar o teste
+        id: k6
+        if: steps.verify.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/run-test.js
+
+      - name: Gerar relatório em português
+        if: always()
+        env:
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: node scripts/make-report.js
+
+      - name: Guardar relatório e resumo como artefactos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-loadtest-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Marcar execução como falhada se thresholds k6 falharem
+        if: always() && steps.verify.outcome == 'success' && steps.k6.outcome == 'failure'
+        run: |
+          echo "[TESTE] thresholds falharam ou o k6 terminou com erro; relatório e artefactos foram guardados."
+          exit 1
