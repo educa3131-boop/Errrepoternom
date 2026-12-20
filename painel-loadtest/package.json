@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Painel privado, sem dependências, para despachar e acompanhar testes k6 autorizados.",
+  "scripts": {
+    "start": "node server.js"
+  },
   "engines": {
     "node": "20.x"
   }
