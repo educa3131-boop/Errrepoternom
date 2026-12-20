@@ -1,13 +1,13 @@
 # painel-loadtest — painel privado para k6
 
-Projeto B: painel web mobile-first, tema escuro e sem dependências externas. As funções Node.js 20 em `api/` exigem a palavra-passe `PANEL_PASSWORD`, confirmam a propriedade do site e chamam o workflow GitHub Actions. O histórico e os logs vêm do GitHub; não há base de dados nem armazenamento próprio de execuções.
+Projeto B: painel web mobile-first, tema escuro e sem dependências externas. As funções Node.js 20 em `api/` exigem a palavra-passe `PANEL_PASSWORD`, confirmam a propriedade do site e chamam o workflow GitHub Actions. O histórico e os logs vêm do GitHub; não há base de dados nem armazenamento próprio de execuções. Pode ser publicado na Vercel (funções nativas) ou como Web Service Node no Render (`server.js` adapta as mesmas rotas `/api`).
 
-> Neste checkout o painel está no subdiretório `painel-loadtest/`, ao lado do runner que fica na raiz do mesmo repositório. Na Vercel, configure **Root Directory = `painel-loadtest`**. Se separar os projetos em repositórios GitHub distintos, mantenha no repositório runner os ficheiros da raiz e aponte `GITHUB_REPO` para ele.
+> Neste checkout o painel está no subdiretório `painel-loadtest/`, ao lado do runner que fica na raiz do mesmo repositório. Na Vercel ou Render, configure **Root Directory = `painel-loadtest`**. Se separar os projetos em repositórios GitHub distintos, mantenha no repositório runner os ficheiros da raiz e aponte `GITHUB_REPO` para ele.
 
 ## Pré-requisitos
 
 - Repositório GitHub com `.github/workflows/load-test.yml` no branch que será usado.
-- Conta Vercel para publicar este diretório como projeto **painel-loadtest**.
+- Conta Vercel ou Render para publicar este diretório como projeto **painel-loadtest**.
 - Um domínio próprio sob o seu controlo e acesso para publicar um ficheiro de texto na raiz pública.
 - Um token GitHub **fine-grained** limitado ao repositório do runner.
 
@@ -24,7 +24,7 @@ Publique no site que pretende testar o ficheiro de texto `/loadtest-verify.txt` 
 O valor tem de ser o mesmo em dois locais:
 
 1. **GitHub → Settings → Secrets and variables → Actions → New repository secret**: nome `LOADTEST_TOKEN`.
-2. **Vercel → Project → Settings → Environment Variables**: nome `LOADTEST_TOKEN`.
+2. **Vercel → Project → Settings → Environment Variables** ou **Render → Environment**: nome `LOADTEST_TOKEN`.
 
 Sem confirmação do ficheiro, nenhuma carga é iniciada. O endpoint de verificação é um GET leve; a carga só começa depois de o conteúdo coincidir. Rode o token e atualize ambos os segredos e o ficheiro se for exposto.
 
@@ -34,7 +34,7 @@ Sem confirmação do ficheiro, nenhuma carga é iniciada. O endpoint de verifica
 2. Dê-lhe um nome como `painel-loadtest-vercel` e escolha uma expiração curta/adequada.
 3. Em **Repository access**, selecione **Only select repositories** e escolha apenas o repositório que contém o workflow.
 4. Em **Repository permissions**, conceda **Actions: Read and write**. Não conceda acesso a outros repositórios ou permissões desnecessárias.
-5. Crie o token e copie-o diretamente para a variável Vercel `GITHUB_TOKEN`. O GitHub só o mostra uma vez. Nunca o coloque no HTML, no Git, em logs ou neste chat.
+5. Crie o token e copie-o diretamente para a variável `GITHUB_TOKEN` no ambiente do painel (Vercel ou Render). O GitHub só o mostra uma vez. Nunca o coloque no HTML, no Git, em logs ou neste chat.
 
 O token permite ao painel despachar o workflow e consultar execuções, jobs e logs apenas no repositório selecionado. Se o GitHub devolver erro de autenticação/permissões, emita um token fine-grained novo com o acesso correto e atualize a Vercel.
 
@@ -57,9 +57,19 @@ O token permite ao painel despachar o workflow e consultar execuções, jobs e l
 
 5. Defina cada variável como **Sensitive/Encrypted** quando a Vercel oferecer essa opção, guarde e faça **Deploy**. Ative a proteção de deployment/SSO da Vercel se disponível; não partilhe a URL do painel publicamente. A API também exige a palavra-passe no cabeçalho, mas isso não substitui o controlo de acesso.
 
+## Alternativa: publicar no Render
+
+O painel não pode ser publicado como **Static Site** se quiser usar `/api`: isso serve o HTML, mas não executa as funções. Use um **Web Service** Node.js. Se o serviço existente for um Static Site, crie um Web Service novo; um serviço estático não se converte em servidor Node apenas mudando o diretório.
+
+1. No Render, escolha **New → Web Service** e ligue o repositório `educa3131-boop/Errrepoternom`, branch `main`.
+2. Configure **Root Directory** `painel-loadtest`, **Runtime** Node, **Build Command** `npm install --omit=dev` e **Start Command** `npm start`.
+3. Adicione as variáveis `PANEL_PASSWORD`, `LOADTEST_TOKEN`, `GITHUB_REPO=educa3131-boop/Errrepoternom`, `GITHUB_TOKEN` (fine-grained, Actions Read/Write) e `GITHUB_REF_NAME=main`. `WORKFLOW_FILE` é opcional e o padrão é `load-test.yml`. Marque os segredos como secretos/privados no Render.
+4. Opcionalmente defina **Health Check Path** como `/healthz`. O servidor escuta em `0.0.0.0` na porta `PORT` que o Render atribuir.
+5. Faça o deploy e abra a URL do Web Service. `vercel.json` é apenas para a Vercel; o Render usa `server.js`.
+
 ## Passo 4 — correr o primeiro teste
 
-1. Abra a URL HTTPS da deployment Vercel.
+1. Abra a URL HTTPS da deployment Vercel ou do Web Service Render.
 2. Confirme que o URL `/loadtest-verify.txt` do domínio a testar mostra apenas o token esperado (não o publique em capturas de ecrã ou logs).
 3. Preencha um URL HTTPS sem query string/fragmento, por exemplo `https://o-seu-dominio.pt/`. O domínio tem de ser público e não pode ser IP, localhost, rede de anúncios, encurtador ou plataforma de terceiros.
 4. Deixe **10 min — Recomendado**, **1.000 pedidos** a cada **3 min** (5,56 pedidos/s), e mantenha o stress opcional desligado no primeiro teste. Introduza `PANEL_PASSWORD` e escolha **Iniciar teste**.

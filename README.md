@@ -12,7 +12,7 @@ Projeto A: workflow GitHub Actions e scripts k6 para executar testes **apenas em
 - `scripts/verify-ownership.sh` e `scripts/ownership-lib.js` — confirmação HTTPS de `/loadtest-verify.txt`, bloqueio de IPs/hosts privados, anúncios, encurtadores e plataformas externas; fixa no runner o IP público que confirmou o token.
 - `scripts/run-test.js` — inicia o k6 e escreve uma linha de progresso por minuto.
 - `scripts/make-report.js` — cria `report.md` e `summary.json` em português.
-- Projeto B (painel Vercel): [`painel-loadtest/README.md`](painel-loadtest/README.md).
+- Projeto B (painel para Vercel ou Render): [`painel-loadtest/README.md`](painel-loadtest/README.md).
 
 ## Segurança e limites
 
@@ -56,7 +56,7 @@ Abra **Actions → Teste de carga → Run workflow** e preencha:
 
 Os logs mostram `[VALIDAÇÃO]`, `[PROPRIEDADE] site confirmado`, `[TESTE] a iniciar`, progresso `[PROGRESSO] minuto N/Z` e `[RELATÓRIO] gerado`. O workflow apresenta o resumo na página e guarda `report.md`, `summary.json` e o resumo k6 como artefacto por 30 dias. O fluxo de métricas em tempo real é temporário e apagado no fim.
 
-## Painel Vercel e primeiro teste
+## Painel Vercel/Render e primeiro teste
 
 Siga o passo a passo completo de variáveis, token GitHub fine-grained, publicação e primeiro teste em [`painel-loadtest/README.md`](painel-loadtest/README.md). Configure o diretório raiz Vercel como `painel-loadtest` e indique em `GITHUB_REPO` o repositório que contém este workflow.
 
